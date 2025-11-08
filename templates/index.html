@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Post — Flask App</title>
+    <style>
+      :root{--accent:#0ea5a4;--muted:#6b7280;--bg:#e6f4ff}
+      body{font-family:Segoe UI,Roboto,Arial,sans-serif;background:var(--bg);margin:0;color:#0b1a2b}
+      .container{max-width:900px;margin:28px auto;padding:20px}
+      header{display:flex;align-items:center;gap:12px;margin-bottom:18px}
+      .logo{width:44px;height:44px;background:var(--accent);border-radius:8px}
+      .site-title{font-size:18px;font-weight:700}
+      .meta{color:var(--muted);font-size:13px}
+      .post{background:white;padding:22px;border-radius:10px;box-shadow:0 1px 0 rgba(15,23,42,0.04)}
+      h1.post-title{margin:0 0 6px;font-size:22px}
+      .post-body{margin-top:12px;line-height:1.6;color:#102a43}
+      .post-actions{display:flex;align-items:center;gap:12px;margin-top:16px}
+      button{background:var(--accent);color:white;border:0;padding:8px 12px;border-radius:8px;cursor:pointer}
+      .result{font-weight:700}
+      .comments{margin-top:20px}
+      .comment{background:#fbfdff;border:1px solid #eef6f6;padding:12px;border-radius:8px;margin-bottom:10px}
+      .comment .meta{font-size:12px}
+      .comment-form textarea{width:100%;height:100px;padding:8px;border-radius:8px;border:1px solid #e6eef0}
+      .comment-form button{margin-top:8px}
+      footer{margin-top:26px;text-align:center;color:var(--muted);font-size:13px}
+      @media (max-width:640px){.container{padding:12px}}
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <header>
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <div class="site-title">Compute Engine Test</div>
+        </div>
+      </header>
+
+      <article class="post">
+        <h1 class="post-title">Really simple blog post</h1>
+
+        <div class="post-body">
+          <p>Haloo this is just some python flask app i created with help of gpt to test if my vm is working or not. But eh since you are here then i shall explain some stuff i guess.</p>
+          <p>For this vm i use lowest spec possible so it wont come back and bite at me later if my free trial expires and i forgot. heres yt video link i refer to, only the second half: https://www.youtube.com/watch?v=1MIarVwoFlg&t=523s . but additionally i disabled backup (in Data Protection) and Ops Agent (in Observability) cuz it might ruin my free tier.</p>
+          <p>Then now i try publishing the codes in github, </p>
+          <p>also try out the button below to see if your request to the server works!</p>
+        </div>
+
+        <div class="post-actions">
+          <button id="get-number">Get random number (1-10)</button>
+          <div>Server response: <span class="result" id="result">—</span></div>
+        </div>
+
+        <div>
+            <p>oh also my docs here (it might or might not be empty) : https://docs.google.com/document/d/1eMGxA67oApY6zyn8mt59gW5TExi1w6UEh4snSWZ7xho/edit?usp=sharing</p>
+        </div>
+
+      </article>
+
+      <footer>some random python flask app - 2025</footer>
+    </div>
+
+    <script>
+      // Preserve existing fetch logic to call /random
+      document.getElementById('get-number').addEventListener('click', async () => {
+        const btn = document.getElementById('get-number');
+        const result = document.getElementById('result');
+        btn.disabled = true;
+        result.textContent = '…';
+        try {
+          const resp = await fetch('/random');
+          if (!resp.ok) throw new Error(resp.statusText || 'Request failed');
+          const data = await resp.json();
+          result.textContent = data.value;
+        } catch (err) {
+          result.textContent = 'error';
+          console.error(err);
+        } finally {
+          btn.disabled = false;
+        }
+      });
+    </script>
+  </body>
+</html>
